@@ -9,5 +9,5 @@ public class Myproject01LoginboardApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(Myproject01LoginboardApplication.class, args);
 	}
-//github
+//github커밋용도!!!!
 }
