@@ -20,4 +20,27 @@ public class BoardService {
     public List<Board> findAll() {
         return boardRepository.findAll();
     }
+    
+ // 게시글 상세 조회
+    public Board findById(Long id) {
+        return boardRepository.findById(id)
+                .orElse(null);
+    }
+    
+ // 게시글 삭제
+    public void delete(Long id) {
+        boardRepository.deleteById(id);
+    }
+    
+    public Board update(Long id, Board updateBoard) {
+        Board board = boardRepository.findById(id).orElse(null);
+
+        if (board != null) {
+            board.setTitle(updateBoard.getTitle());
+            board.setContent(updateBoard.getContent());
+            return boardRepository.save(board);
+        }
+
+        return null;
+    }
 }
